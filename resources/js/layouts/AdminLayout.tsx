@@ -5,7 +5,7 @@ import { Toast } from '../components/ui';
 
 interface SharedProps {
     name: string;
-    auth: { user: { name: string; email: string } | null };
+    auth: { user: { name: string; email: string; is_super_admin: boolean } | null };
     [key: string]: unknown;
 }
 
@@ -24,13 +24,24 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
                             <Link href="/admin/forms" className="text-slate-600 hover:text-slate-900">
                                 Formulários
                             </Link>
+                            {auth.user?.is_super_admin && (
+                                <Link href="/admin/users" className="text-slate-600 hover:text-slate-900">
+                                    Administradores
+                                </Link>
+                            )}
                             <Link href="/" className="text-slate-600 hover:text-slate-900">
                                 Ver site
                             </Link>
                         </nav>
                     </div>
                     <div className="flex items-center gap-4 text-sm">
-                        <span className="hidden text-slate-500 sm:inline">{auth.user?.name}</span>
+                        <Link
+                            href="/admin/password/edit"
+                            title="Alterar minha senha"
+                            className="hidden text-slate-500 hover:text-slate-900 sm:inline"
+                        >
+                            {auth.user?.name}
+                        </Link>
                         <button
                             type="button"
                             onClick={() => router.post('/logout')}

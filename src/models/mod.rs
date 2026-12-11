@@ -4,4 +4,4 @@ mod user;
 
 pub use form::{Answers, Field, FieldKind, Form, FormFactory};
 pub use form_response::{FormResponse, FormResponseFactory};
-pub use user::{User, UserFactory};
+pub use user::{User, UserFactory, UserPolicy};

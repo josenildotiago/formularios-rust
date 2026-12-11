@@ -1,4 +1,4 @@
-use laravel::auth::{Authenticatable, RememberToken};
+use laravel::auth::{Access, Authenticatable, RememberToken, policy};
 use laravel::hash::PasswordHash;
 use laravel::model::{Faker, IntoCreate, create, factory, model};
 use laravel::time::Timestamp;
@@ -18,6 +18,25 @@ pub struct User {
     pub is_super_admin: bool,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
+}
+
+pub struct UserPolicy;
+
+#[policy]
+impl UserPolicy {
+    pub fn manage(user: &User) -> bool {
+        user.is_super_admin
+    }
+
+    pub fn delete(user: &User, admin: &User) -> Access {
+        if !user.is_super_admin {
+            Access::deny("Somente super admins podem gerenciar administradores.")
+        } else if user.id == admin.id {
+            Access::deny("Você não pode excluir a sua própria conta.")
+        } else {
+            Access::allow()
+        }
+    }
 }
 
 #[factory(User)]

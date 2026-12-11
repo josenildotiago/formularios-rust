@@ -1,8 +1,8 @@
 use laravel::auth::{Authenticate, RedirectIfAuthenticated};
 use laravel::prelude::*;
-use laravel::routing::resource;
+use laravel::routing::{Action, resource};
 
-use crate::http::handlers::admin::forms;
+use crate::http::handlers::admin::{forms, password, users};
 use crate::http::handlers::{form_responses, forms as public_forms, sessions};
 
 pub fn routes(route: &mut Router) {
@@ -23,6 +23,9 @@ pub fn routes(route: &mut Router) {
         resource!(forms);
         resource!(forms::form_responses::{destroy}).scope_bindings();
         route.get("/forms/{form}/export", forms::exports::show);
+
+        resource!(users).except([Action::Show]);
+        resource!(password::{edit, update}).single();
     });
 
     route.fallback(async || laravel::abort(404));
